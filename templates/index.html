@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Style Transfer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+        }
+        h1 {
+            background-color: #6200ea;
+            color: white;
+            padding: 20px 0;
+            margin: 0;
+        }
+        form {
+            margin: 20px 0;
+        }
+        .images-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 20px;
+        }
+        .image-box {
+            border: 1px solid #ccc;
+            padding: 10px;
+            background-color: white;
+            border-radius: 5px;
+            max-width: 300px;
+            text-align: center;
+        }
+        img {
+            max-width: 100%;
+            border-radius: 5px;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #6200ea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #3700b3;
+        }
+    </style>
+</head>
+<body>
+    <h1>Image Style Transfer</h1>
+    <form action="/process_images" method="POST" enctype="multipart/form-data">
+        <div>
+            <label for="contentImage"><strong>Upload Content Image:</strong></label><br>
+            <input type="file" name="contentImage" id="contentImage" required>
+        </div>
+        <br>
+        <div>
+            <label for="styleImage"><strong>Upload Style Image:</strong></label><br>
+            <input type="file" name="styleImage" id="styleImage" required>
+        </div>
+        <br>
+        <button type="submit">Stylize</button>
+    </form>
+
+    {% if content_image_url and style_image_url and stylized_image_url %}
+        <div class="images-container">
+            <div class="image-box">
+                <h3>Content Image</h3>
+                <img src="{{ content_image_url }}" alt="Content Image">
+            </div>
+            <div class="image-box">
+                <h3>Style Image</h3>
+                <img src="{{ style_image_url }}" alt="Style Image">
+            </div>
+            <div class="image-box">
+                <h3>Stylized Image</h3>
+                <img src="{{ stylized_image_url }}" alt="Stylized Image">
+            </div>
+        </div>
+    {% endif %}
+</body>
+</html>
